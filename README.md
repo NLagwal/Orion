@@ -88,11 +88,15 @@ python scripts/train_action_router.py
 Hybrid evaluation (start `llama-server` first):
 
 ```bash
+llama-server -m coach.gguf --host 127.0.0.1 --port 8080 -ngl 99 -c 2048
+
 python scripts/eval_hybrid.py \
   --server_url http://127.0.0.1:8080 \
   --max_samples 0 \
   --output_file benchmarks/hybrid_results.json
 ```
+
+`--max_samples 0` evaluates the full held-out split (same convention in the LLM eval above).
 
 Latency:
 
